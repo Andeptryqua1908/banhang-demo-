@@ -1,0 +1,52 @@
+/* ==========================================================================
+   variables.css
+   Hệ thống Design Tokens của ThePlape - Gian hàng gây quỹ
+   Tone chủ đạo: Đỏ trầm sang trọng (#770201) kết hợp đỏ lễ hội (#c93029),
+   chữ trắng nổi bật (#ffffff), điểm nhấn vàng champagne (#f8df9d) & font Crimson Pro.
+   ========================================================================== */
+
+:root {
+  /* Bảng màu chủ đạo */
+  --crimson-deepest: #3c0100;
+  --crimson-darker: #530100;
+  --crimson-primary: #770201;
+  --crimson-mid: #961411;
+  --crimson-bright: #c93029;
+  --crimson-glow: rgba(201, 48, 41, 0.42);
+
+  /* Màu chữ & điểm nhấn */
+  --text-white: #ffffff;
+  --text-soft: rgba(255, 255, 255, 0.9);
+  --text-muted: rgba(255, 255, 255, 0.76);
+  --gold-light: #f8df9d;
+  --gold-mid: #dfae57;
+  --gold-dark: #b67d25;
+
+  /* Bề mặt thẻ kính (Glass & Velvet surfaces) */
+  --surface-card: rgba(65, 2, 1, 0.72);
+  --surface-card-strong: rgba(54, 1, 0, 0.88);
+  --surface-elevated: rgba(119, 2, 1, 0.62);
+  --border-subtle: rgba(255, 255, 255, 0.16);
+  --border-gold: rgba(248, 223, 157, 0.38);
+  --border-gold-strong: rgba(248, 223, 157, 0.72);
+
+  /* Font chữ */
+  --font-serif: 'Crimson Pro', 'Times New Roman', Times, serif;
+
+  /* Kích thước & khoảng cách */
+  --container-max: 1180px;
+  --section-pad-y: clamp(4.2rem, 7vw, 6.2rem);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Đổ bóng */
+  --shadow-soft: 0 12px 34px rgba(32, 0, 0, 0.32);
+  --shadow-strong: 0 22px 54px rgba(24, 0, 0, 0.48);
+  --shadow-gold: 0 10px 30px rgba(248, 223, 157, 0.22);
+
+  /* Chuyển động */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+

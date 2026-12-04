@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gian Hàng Gây Quỹ · ThePlape - CLB Sự Kiện Chuyên Lê Quý Đôn Gia Lai</title>
+    <meta
+      name="description"
+      content="Gian hàng gây quỹ mùa đông của ThePlape - CLB Sự Kiện Chuyên Lê Quý Đôn Gia Lai. Lan tỏa yêu thương, sẻ chia trong cộng đồng và mang đến một mùa đông ấm áp."
+    />
+
+    <!-- Font Crimson Pro (hỗ trợ tiếng Việt) + dự phòng Times New Roman -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Hệ thống Stylesheets tách module -->
+    <link rel="stylesheet" href="styles/variables.css" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/layout.css" />
+    <link rel="stylesheet" href="styles/components.css" />
+  </head>
+
+  <body>
+    <!-- Canvas hiệu ứng tuyết rơi Giáng sinh lãng mạn -->
+    <canvas id="snowfall-canvas" aria-hidden="true"></canvas>
+
+    <!-- ================= HEADER / NAVBAR ================= -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#home" class="brand-link" aria-label="Trang chủ Gian hàng gây quỹ ThePlape">
+          <img
+            src="assets/images/logo-clb.png"
+            alt="Logo ThePlape - CLB Sự Kiện Chuyên Lê Quý Đôn Gia Lai"
+            class="brand-logo"
+          />
+          <div class="brand-meta">
+            <strong>Gian Hàng Gây Quỹ</strong>
+            <small>CLB Sự Kiện Chuyên LQD Gia Lai</small>
+          </div>
+        </a>
+
+        <nav class="site-nav" aria-label="Điều hướng chính">
+          <a href="#home" class="site-nav__link">Trang chủ</a>
+          <a href="#timeline-section" class="site-nav__link">Lịch trình</a>
+          <a href="#catalog-section" class="site-nav__link">Vật phẩm</a>
+          <a href="#payment-section" class="site-nav__link">Thanh toán</a>
+          <a href="#offline-section" class="site-nav__link">Offline &amp; Minigame</a>
+          <a href="#organizers-section" class="site-nav__link">Ban tổ chức</a>
+          <a href="#contact-section" class="site-nav__link">Liên hệ</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            data-action="toggle-snow"
+            title="Bật/tắt tuyết rơi"
+            aria-label="Bật hoặc tắt hiệu ứng tuyết rơi"
+          >
+            ❄
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn"
+            data-action="open-cart"
+            title="Xem giỏ hàng"
+            aria-label="Mở giỏ hàng gây quỹ"
+          >
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="20" r="1.5" />
+              <circle cx="17" cy="20" r="1.5" />
+              <path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.8a1.5 1.5 0 0 0 1.4-1.1L21 8H7" />
+            </svg>
+            <span class="cart-badge" data-cart-badge>0</span>
+          </button>
+
+          <a href="#order-section" class="btn btn--executive header-cta">ĐẶT HÀNG</a>
+
+          <button
+            type="button"
+            class="icon-btn menu-toggle"
+            data-action="toggle-menu"
+            aria-label="Mở menu điều hướng"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= HERO / TRANG CHỦ ================= -->
+      <section class="hero" id="home">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-content">
+              <div class="hero-badge">
+                <span>✦</span>
+                <span>ThePlape · Chiến Dịch Mùa Đông Yêu Thương</span>
+              </div>
+
+              <h1 class="hero-title">
+                GIAN HÀNG GÂY QUỸ
+                <span class="hero-title__accent">Trao món quà nhỏ · Gửi mùa đông ấm</span>
+              </h1>
+
+              <p class="hero-desc">
+                “Gian hàng gây quỹ” là hoạt động để các bạn học sinh góp phần chung tay gây quỹ bằng
+                hình thức mua các vật phẩm. Thông qua đó, BTC mong muốn lan tỏa yêu thương, sẻ chia
+                trong cộng đồng và mang đến một mùa đông ấm áp hơn cho những hoàn cảnh còn khó khăn.
+                Từ ấy, tạo sự ổn định lâu dài, thu hút quan tâm của học sinh trong trường với CLB.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#order-section" class="btn btn--executive">
+                  <span>✦ ĐẶT HÀNG NGAY ✦</span>
+                </a>
+                <a href="#catalog-section" class="btn btn--gold-outline">
+                  Xem vật phẩm &amp; Combo
+                </a>
+              </div>
+
+              <div class="hero-stats">
+                <div class="hero-stat">
+                  <strong>12/12 – 25/12</strong>
+                  <span>Mở đơn đặt hàng Online</span>
+                </div>
+                <div class="hero-stat">
+                  <strong>22/12 – 25/12</strong>
+                  <span>Bán trực tiếp tại Sảnh A</span>
+                </div>
+                <div class="hero-stat">
+                  <strong>Tầng 1, Sảnh A</strong>
+                  <span>THPT Chuyên Lê Quý Đôn</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-showcase">
+              <div class="hero-card">
+                <img
+                  src="assets/images/logo-clb.png"
+                  alt="Logo ThePlape"
+                  class="hero-card__club-logo"
+                />
+                <div class="hero-card__subtitle">CLB Sự Kiện Chuyên Lê Quý Đôn Gia Lai</div>
+                <img
+                  src="assets/stickers/1.png"
+                  alt="Ếch Noel đáng yêu của ThePlape"
+                  class="hero-card__mascot"
+                />
+                <p class="hero-card__quote">
+                  “Giáng sinh không chỉ là ánh đèn rực rỡ, mà còn là hơi ấm từ những tấm lòng biết
+                  sẻ chia.”
+                </p>
+                <div class="hero-card__meta">
+                  <span class="hero-card__chip">❄ Móc khóa · Vòng tay · Nến thơm</span>
+                  <span class="hero-card__chip">★ Combo từ 50.000đ</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dải sticker lời nhắn yêu thương từ ThePlape -->
+          <div class="wishes-strip reveal" aria-label="Lời nhắn mùa đông từ ThePlape">
+            <div class="wish-card">
+              <img src="assets/stickers/3.png" alt="Tuần lộc nhắc nhớ uống nước đầy đủ" loading="lazy" />
+              <div>
+                <h4>Nhớ uống nước đầy đủ</h4>
+                <p>Trời vào đông rồi, chăm sóc bản thân thật tốt trước khi ghé gian hàng nha!</p>
+              </div>
+            </div>
+            <div class="wish-card">
+              <img src="assets/stickers/4.png" alt="Ếch xanh chúc về nhà cẩn thận" loading="lazy" />
+              <div>
+                <h4>Về nhà cẩn thận</h4>
+                <p>ThePlape gửi chút ấm áp theo từng bước chân tan trường buổi chiều đông.</p>
+              </div>
+            </div>
+            <div class="wish-card">
+              <img src="assets/stickers/5.png" alt="Người bánh gừng chúc hạnh phúc nhé" loading="lazy" />
+              <div>
+                <h4>Hạnh phúc nhé!</h4>
+                <p>Mỗi vật phẩm bạn chọn đều mang theo niềm vui trọn vẹn đến với cộng đồng.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= LỊCH TRÌNH & ĐỊA ĐIỂM ================= -->
+      <section class="section section--alt" id="timeline-section">
+        <div class="container reveal">
+          <div class="section-heading">
+            <span class="eyebrow">Hành Trình Yêu Thương</span>
+            <h2>Lịch Trình Gian Hàng Gây Quỹ</h2>
+            <div class="heading-ornament" aria-hidden="true">✦</div>
+            <p>
+              Ghi nhớ những cột mốc quan trọng của chiến dịch để không bỏ lỡ các vật phẩm xinh xắn
+              và không khí Giáng sinh ấm áp tại Chuyên Lê Quý Đôn.
+            </p>
+          </div>
+          <div id="timeline-root"></div>
+        </div>
+      </section>
+
+      <!-- ================= VẬT PHẨM & COMBO ================= -->
+      <section class="section" id="catalog-section">
+        <div class="container reveal">
+          <div class="section-heading">
+            <span class="eyebrow">Danh Mục Gây Quỹ</span>
+            <h2>Chi Tiết Vật Phẩm &amp; Combo</h2>
+            <div class="heading-ornament" aria-hidden="true">❄</div>
+            <p>
+              Từng món quà nhỏ xinh được chuẩn bị chỉn chu bởi ThePlape. Chọn trực tiếp vật phẩm lẻ
+              hoặc các Combo yêu thương để đặt mua ngay trên trang.
+            </p>
+          </div>
+          <div id="catalog-root"></div>
+        </div>
+      </section>
+
+      <!-- ================= FORM ĐẶT HÀNG ================= -->
+      <section class="section section--alt" id="order-section">
+        <div class="container reveal">
+          <div class="section-heading">
+            <span class="eyebrow">Đặt Trước Trực Tuyến</span>
+            <h2>Đặt Hàng Gây Quỹ</h2>
+            <div class="heading-ornament" aria-hidden="true">✦</div>
+            <p>
+              Chỉ mất một phút để hoàn tất đơn hàng và cùng ThePlape gửi trao hơi ấm mùa đông đến
+              những hoàn cảnh còn khó khăn.
+            </p>
+          </div>
+          <div id="order-root"></div>
+        </div>
+      </section>
+
+      <!-- ================= THÔNG TIN CHUYỂN KHOẢN / TIỀN MẶT ================= -->
+      <section class="section" id="payment-section">
+        <div class="container reveal">
+          <div class="section-heading">
+            <span class="eyebrow">Thanh Toán Minh Bạch</span>
+            <h2>Thông Tin Chuyển Khoản &amp; Tiền Mặt</h2>
+            <div class="heading-ornament" aria-hidden="true">★</div>
+            <p>
+              Bạn có thể thanh toán nhanh qua mã VietQR ngân hàng BIDV hoặc gửi tiền mặt trực tiếp
+              cho đại diện Ban Tổ Chức.
+            </p>
+          </div>
+          <div id="payment-root"></div>
+        </div>
+      </section>
+
+      <!-- ================= HOẠT ĐỘNG OFFLINE & MINIGAME ================= -->
+      <section class="section section--alt" id="offline-section">
+        <div class="container reveal">
+          <div class="section-heading">
+            <span class="eyebrow">22/12 – 25/12 · Tầng 1, Sảnh A, THPT Chuyên LQD</span>
+            <h2>Hoạt Động Offline &amp; Minigame</h2>
+            <div class="heading-ornament" aria-hidden="true">❄</div>
+            <p>
+              Ghé thăm gian hàng trực tiếp của ThePlape để trải nghiệm trọn vẹn không khí Giáng sinh,
+              quyên góp từ thiện và thử vận may với Vòng Quay May Mắn!
+            </p>
+          </div>
+
+          <div class="offline-grid">
+            <article class="offline-card">
+              <span class="offline-card__num">01</span>
+              <h3>Mua vật phẩm của CLB</h3>
+              <p>
+                Trực tiếp ngắm nhìn và chọn mua móc khóa mica, móc khóa charm, vòng tay handmade,
+                nến thơm cùng các combo quà Giáng sinh của ThePlape.
+              </p>
+            </article>
+            <article class="offline-card">
+              <span class="offline-card__num">02</span>
+              <h3>Quyên góp quỹ từ thiện</h3>
+              <p>
+                Chung tay đóng góp quỹ thiện nguyện để mang một mùa đông đủ đầy, ấm áp yêu thương
+                hơn đến những hoàn cảnh còn nhiều khó khăn.
+              </p>
+            </article>
+            <article class="offline-card">
+              <span class="offline-card__num">03</span>
+              <h3>Trò chơi “Vòng quay may mắn”</h3>
+              <p>
+                Hoạt động đặc biệt dành riêng cho người quyên góp quỹ từ thiện — quay trực tiếp nhận
+                quà xinh và lời chúc an lành từ CLB.
+              </p>
+            </article>
+          </div>
+
+          <div id="minigame-root"></div>
+        </div>
+      </section>
+
+      <!-- ================= BAN TỔ CHỨC ================= -->
+      <section class="section" id="organizers-section">
+        <div class="container reveal">
+          <div class="section-heading">
+            <span class="eyebrow">Những Người Giữ Lửa Yêu Thương</span>
+            <h2>Ban Tổ Chức</h2>
+            <div class="heading-ornament" aria-hidden="true">✦</div>
+            <p>
+              Đội ngũ đại diện Ban Tổ Chức Gian hàng gây quỹ ThePlape luôn sẵn sàng hỗ trợ và giải
+              đáp mọi thắc mắc của các bạn học sinh.
+            </p>
+          </div>
+          <div id="organizers-root"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER / THÔNG TIN LIÊN HỆ ================= -->
+    <footer class="site-footer" id="contact-section">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img
+              src="assets/images/logo-clb.png"
+              alt="Logo ThePlape"
+              class="footer-brand__logo"
+              loading="lazy"
+            />
+            <h3>ThePlape - CLB Sự Kiện Chuyên Lê Quý Đôn Gia Lai</h3>
+            <p>
+              Gian hàng gây quỹ mùa đông — nơi mỗi món quà nhỏ đều mang theo sự tử tế, tình cảm và
+              hơi ấm sẻ chia gửi đến cộng đồng.
+            </p>
+            <div class="footer-address">
+              <span>📍</span>
+              <span>02 Nguyễn Huệ, phường Quy Nhơn, tỉnh Gia Lai</span>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Kênh Truyền Thông</h4>
+            <ul class="footer-list">
+              <li>
+                <strong>Facebook:</strong>
+                <a
+                  href="https://www.facebook.com/theplapeeventclub"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  facebook.com/theplapeeventclub ↗
+                </a>
+              </li>
+              <li>
+                <strong>Instagram:</strong>
+                <a
+                  href="https://www.instagram.com/theplapeeventclub/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  @theplapeeventclub ↗
+                </a>
+              </li>
+              <li>
+                <strong>Gmail:</strong>
+                <a href="mailto:theplape@gmail.com">theplape@gmail.com</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Đường Dây Nóng BTC</h4>
+            <ul class="footer-list">
+              <li>
+                <strong>Chủ nhiệm:</strong> Trần Phương Khánh Ngân<br />
+                <a href="tel:0819475369">SĐT: 0819475369</a>
+              </li>
+              <li>
+                <strong>Đồng chủ nhiệm:</strong> Trần Kim Tuyền<br />
+                <a href="tel:0327686669">SĐT: 0327686669</a>
+              </li>
+              <li>
+                <strong>Gian hàng Offline:</strong> Tầng 1, sảnh A, THPT chuyên LQD (22/12 – 25/12)
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© ThePlape - CLB Sự Kiện Chuyên Lê Quý Đôn Gia Lai.</span>
+          <span class="footer-bottom__love">✦ Lan tỏa yêu thương · Mùa đông ấm áp ✦</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Nút mở giỏ hàng nổi trên di động -->
+    <button type="button" class="floating-cart-btn" id="floating-cart-btn" aria-label="Mở giỏ hàng">
+      <span>Giỏ hàng</span>
+      <span class="cart-badge" data-cart-badge>0</span>
+    </button>
+
+    <!-- Các Root cho Drawer, Modal Xác nhận đơn & Toast -->
+    <div id="cart-drawer-root" class="cart-drawer"></div>
+    <div id="order-modal-root" class="modal-root"></div>
+    <div id="toast-root" class="toast-root"></div>
+
+    <!-- ================= TẢI CÁC MODULE HƯỚNG ĐỐI TƯỢNG (OOP) ================= -->
+    <!-- 1. Tầng Core (Namespace, EventBus, BaseComponent) -->
+    <script defer src="src/core/Namespace.js"></script>
+    <script defer src="src/core/EventBus.js"></script>
+    <script defer src="src/core/BaseComponent.js"></script>
+
+    <!-- 2. Tầng Models (Thực thể dữ liệu & kế thừa) -->
+    <script defer src="src/models/Product.js"></script>
+    <script defer src="src/models/CartItem.js"></script>
+    <script defer src="src/models/Order.js"></script>
+    <script defer src="src/models/OrganizerMember.js"></script>
+    <script defer src="src/models/TimelineEvent.js"></script>
+    <script defer src="src/models/MinigameReward.js"></script>
+
+    <!-- 3. Tầng Data (Cấu hình nội dung - dễ dàng thay ảnh & chỉnh sửa) -->
+    <script defer src="src/data/site.data.js"></script>
+    <script defer src="src/data/catalog.data.js"></script>
+    <script defer src="src/data/organizers.data.js"></script>
+    <script defer src="src/data/minigame.data.js"></script>
+
+    <!-- 4. Tầng Services (Xử lý nghiệp vụ) -->
+    <script defer src="src/services/CatalogService.js"></script>
+    <script defer src="src/services/CartService.js"></script>
+    <script defer src="src/services/OrderService.js"></script>
+    <script defer src="src/services/MinigameService.js"></script>
+
+    <!-- 5. Tầng Effects (Hiệu ứng tuyết rơi Noel) -->
+    <script defer src="src/effects/SnowfallEffect.js"></script>
+
+    <!-- 6. Tầng Components (Giao diện kế thừa BaseComponent) -->
+    <script defer src="src/components/ToastComponent.js"></script>
+    <script defer src="src/components/NavbarComponent.js"></script>
+    <script defer src="src/components/TimelineComponent.js"></script>
+    <script defer src="src/components/CatalogComponent.js"></script>
+    <script defer src="src/components/CartDrawerComponent.js"></script>
+    <script defer src="src/components/OrderFormComponent.js"></script>
+    <script defer src="src/components/PaymentComponent.js"></script>
+    <script defer src="src/components/LuckyWheelComponent.js"></script>
+    <script defer src="src/components/OrganizersComponent.js"></script>
+
+    <!-- 7. Composition Root -->
+    <script defer src="src/App.js"></script>
+  </body>
+</html>
+
