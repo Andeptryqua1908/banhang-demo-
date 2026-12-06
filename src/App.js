@@ -17,7 +17,11 @@
         this.eventBus,
         this.siteConfig.orderWebhookUrl
       );
-      this.minigameService = new ns.Services.MinigameService(ns.Data.MinigameRewards);
+      this.minigameService = new ns.Services.MinigameService(
+        ns.Data.MinigameRewards,
+        this.siteConfig.orderWebhookUrl,
+        this.eventBus
+      );
 
       // 2. Khởi tạo hiệu ứng tuyết rơi Giáng sinh
       this.snowfallEffect = new ns.Effects.SnowfallEffect('#snowfall-canvas');
@@ -48,7 +52,7 @@
       const componentSpecs = [
         { Ctor: ns.Components.ToastComponent, selector: '#toast-root' },
         { Ctor: ns.Components.NavbarComponent, selector: '#site-header' },
-        { Ctor: ns.Components.TimelineComponent, selector: '#timeline-root' },
+        // { Ctor: ns.Components.TimelineComponent, selector: '#timeline-root' }, // Tạm ẩn phần Hành Trình Yêu Thương - bỏ comment để bật lại
         { Ctor: ns.Components.CatalogComponent, selector: '#catalog-root' },
         { Ctor: ns.Components.CartDrawerComponent, selector: '#cart-drawer-root' },
         { Ctor: ns.Components.OrderFormComponent, selector: '#order-root' },

@@ -44,4 +44,10 @@ Mỗi khi học sinh bấm **“Xác nhận đặt hàng gây quỹ”** trên w
 
 ---
 
-> **Lưu ý khi chỉnh sửa `Code.gs` sau này**: mỗi lần bạn sửa code trong Apps Script, hãy bấm **Triển khai → Quản lý các lần triển khai → biểu tượng bút chì ✎ → Phiên bản: Phiên bản mới → Triển khai** để áp dụng thay đổi mà **không đổi URL**.
+## Cập nhật phiên bản mới (khi bật tính năng Minigame Vòng Quay May Mắn)
+Vì bạn đã triển khai Apps Script trước đó rồi, để bật thêm tab **`TrungThuong_ThePlape`** và kiểm tra lượt quay theo mã đơn mà **không đổi URL**:
+1. Copy toàn bộ nội dung mới của file `google-apps-script/Code.gs` dán đè vào Apps Script (nhớ giữ nguyên email của bạn ở `BTC_NOTIFY_EMAILS`).
+2. Bấm **Lưu (Ctrl + S)**.
+3. Bấm **Triển khai (Deploy)** → **Quản lý các lần triển khai (Manage deployments)** → bấm **biểu tượng bút chì ✎** → ở mục **Phiên bản (Version)** chọn **Phiên bản mới (New version)** → bấm **Triển khai (Deploy)**.
+4. Xong! Đường link `orderWebhookUrl` trong `src/data/site.data.js` **giữ nguyên không cần đổi**.
+
