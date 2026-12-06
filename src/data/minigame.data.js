@@ -21,7 +21,7 @@
     }),
     new MinigameReward({
       id: 'reward-sticker-pack',
-      label: 'Bộ Sticker Noel ThePlape',
+      label: 'Móa khóa mica Noel ThePlape',
       shortLabel: 'Quà 2',
       description: 'Nhận ngay móc khóa mica siêu dễ thương độc quyền của CLB!',
       weight: 22,
