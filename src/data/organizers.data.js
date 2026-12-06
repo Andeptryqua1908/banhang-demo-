@@ -56,7 +56,7 @@
       avatarScale: 1,
       avatarOffsetX: '0px',
       avatarOffsetY: '0px',
-      phone: '',
+      phone: '0775665552',
       facebookUrl: 'https://www.facebook.com/Thinzthyz2017',
       stickerAccent: 'assets/stickers/4.png'
     })
