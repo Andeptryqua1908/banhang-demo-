@@ -40,7 +40,7 @@
             </svg>
           </div>
           <div class="location-banner__content">
-            <span class="location-banner__label">Địa điểm bán gian hàng Offline</span>
+            <span class="location-banner__label">Địa điểm gian hàng</span>
             <strong class="location-banner__value">${ns.Utils.escapeHtml(this.siteConfig.location)}</strong>
           </div>
           <a href="#order-section" class="btn btn--gold-outline btn--sm">Đặt trước ngay</a>

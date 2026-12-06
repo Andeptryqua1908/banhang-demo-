@@ -95,7 +95,7 @@
      */
     getTransferContent() {
       const shortName = ns.Utils.toAsciiSlug(this.buyer.fullName).slice(0, 22);
-      const shortClass = ns.Utils.toAsciiSlug(this.buyer.className).split(' ')[0] || 'LQD';
+      const shortClass = ns.Utils.toAsciiSlug(this.buyer.className).split(' ')[0] || 'Lê Quý Đôn';
       return `THEPLAPE ${this.orderCode} ${shortName} ${shortClass}`.trim();
     }
 

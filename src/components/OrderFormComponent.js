@@ -16,6 +16,7 @@
       this.siteConfig = deps.siteConfig;
       this.modalContainer = document.querySelector('#order-modal-root');
       this._latestOrder = null;
+      this._isSubmitting = false;
     }
 
     render() {
@@ -36,16 +37,16 @@
               <div class="order-quick-pick__title">Chọn nhanh hoặc thêm vật phẩm khác:</div>
               <div class="order-quick-pick__chips">
                 ${this.catalogService
-                  .getAll()
-                  .map(
-                    (p) => `
+          .getAll()
+          .map(
+            (p) => `
                     <button type="button" class="quick-chip" data-quick-add="${p.id}">
                       <span>+ ${ns.Utils.escapeHtml(p.name)}</span>
                       <small>${p.getFormattedPrice()}</small>
                     </button>
                   `
-                  )
-                  .join('')}
+          )
+          .join('')}
               </div>
             </div>
 
@@ -138,22 +139,23 @@
               </div>
 
               <div class="form-field form-field--full">
-                <label for="buyer-note">Lời nhắn yêu thương hoặc ghi chú thêm (không bắt buộc)</label>
+                <label for="buyer-note">Ghi chú chọn mẫu Combo / Lời nhắn yêu thương</label>
                 <textarea
                   id="buyer-note"
                   name="note"
                   rows="2"
-                  placeholder="Ví dụ: Gửi lời chúc Giáng sinh ấm áp tới các bạn nhỏ..."
+                  placeholder="Nếu mua combo, hãy note số mẫu bạn thích. VD: Móc khóa mica: S1; Móc khóa charm: S3; Vòng tay handmade: S1"
                 ></textarea>
               </div>
             </div>
 
             <div class="order-form__actions">
-              <button type="submit" class="btn btn--executive btn--full">
-                <span>✦ XÁC NHẬN ĐẶT HÀNG GÂY QUỸ ✦</span>
+              <button type="submit" class="btn btn--executive btn--full" data-submit-btn>
+                <span class="btn__spinner" aria-hidden="true"></span>
+                <span data-submit-label>✦ XÁC NHẬN ĐẶT HÀNG GÂY QUỸ ✦</span>
               </button>
               <p class="order-form__footnote">
-                Mở đơn từ <strong>12/12</strong> đến hết <strong>25/12</strong> · Bán offline từ <strong>22/12</strong> tại Tầng 1, sảnh A, THPT chuyên LQD.
+                Mở đơn từ <strong>12/12</strong> đến hết <strong>25/12</strong> · Bán offline từ <strong>22/12</strong> tại Tầng 1, sảnh A, THPT chuyên Lê Quý Đôn.
               </p>
             </div>
           </form>
@@ -189,8 +191,8 @@
       listEl.innerHTML = `
         <ul class="order-items-list">
           ${snapshot.items
-            .map(
-              (item) => `
+          .map(
+            (item) => `
               <li class="order-items-list__row">
                 <div class="order-items-list__meta">
                   <strong>${ns.Utils.escapeHtml(item.product.name)}</strong>
@@ -206,8 +208,8 @@
                 </div>
               </li>
             `
-            )
-            .join('')}
+          )
+          .join('')}
         </ul>
       `;
     }
@@ -234,11 +236,39 @@
       });
     }
 
-    _openConfirmationModal(order) {
+    _setSubmittingState(isSubmitting) {
+      this._isSubmitting = isSubmitting;
+      const submitBtn = this.container.querySelector('[data-submit-btn]');
+      const submitLabel = this.container.querySelector('[data-submit-label]');
+      if (!submitBtn || !submitLabel) return;
+
+      submitBtn.disabled = isSubmitting;
+      submitBtn.classList.toggle('is-loading', isSubmitting);
+      submitLabel.textContent = isSubmitting
+        ? 'Đang gửi đơn hàng tới Ban Tổ Chức...'
+        : '✦ XÁC NHẬN ĐẶT HÀNG GÂY QUỸ ✦';
+    }
+
+    _openConfirmationModal(order, syncStatus = 'local_only') {
       if (!this.modalContainer) return;
       this._latestOrder = order;
       const payment = this.siteConfig.payment;
       const isBank = order.paymentMethod === 'bank';
+
+      let syncBannerHtml = '';
+      if (syncStatus === 'synced' || syncStatus === 'sent_no_cors') {
+        syncBannerHtml = `
+          <div class="receipt-sync-badge receipt-sync-badge--ok">
+            ✓ Thông tin đơn hàng đã được gửi tự động tới Ban Tổ Chức ThePlape
+          </div>
+        `;
+      } else if (syncStatus === 'failed') {
+        syncBannerHtml = `
+          <div class="receipt-sync-badge receipt-sync-badge--warn">
+            ⚠ Đường truyền tạm gián đoạn — bạn hãy bấm “Sao chép phiếu đơn hàng” và gửi cho Fanpage ThePlape để BTC xác nhận chắc chắn nhé!
+          </div>
+        `;
+      }
 
       this.modalContainer.innerHTML = `
         <div class="modal-backdrop" data-modal-action="close"></div>
@@ -250,6 +280,7 @@
             <span class="eyebrow">Cảm ơn tấm lòng của bạn</span>
             <h3 id="receipt-title">Đặt hàng gây quỹ thành công!</h3>
             <p>Mã đơn hàng của bạn là <strong class="order-code-badge">${ns.Utils.escapeHtml(order.orderCode)}</strong></p>
+            ${syncBannerHtml}
           </div>
 
           <div class="receipt-body">
@@ -276,15 +307,15 @@
               <h4>Chi tiết vật phẩm (${order.getTotalQuantity()} món)</h4>
               <ul>
                 ${order.items
-                  .map(
-                    (i) => `
+          .map(
+            (i) => `
                     <li>
                       <span>${ns.Utils.escapeHtml(i.product.name)} × ${i.quantity}</span>
                       <strong>${i.getFormattedSubtotal()}</strong>
                     </li>
                   `
-                  )
-                  .join('')}
+          )
+          .join('')}
               </ul>
               <div class="receipt-total-row">
                 <span>Tổng thanh toán</span>
@@ -292,9 +323,8 @@
               </div>
             </div>
 
-            ${
-              isBank
-                ? `
+            ${isBank
+          ? `
                 <div class="receipt-payment-box">
                   <div class="receipt-qr-wrap">
                     <img src="${payment.qrImageUrl}" alt="Mã VietQR BIDV Phùng Vũ Thanh Thủy" />
@@ -315,13 +345,13 @@
                   </div>
                 </div>
               `
-                : `
+          : `
                 <div class="receipt-cash-box">
                   <h4>Hướng dẫn thanh toán tiền mặt</h4>
                   <p>Bạn vui lòng mang mã đơn <strong>${ns.Utils.escapeHtml(order.orderCode)}</strong> đến gặp <strong>${payment.recipientName}</strong> tại <strong>${payment.cashLocation}</strong> (hoặc trực tiếp tại Gian hàng Offline Tầng 1, sảnh A từ 22/12 – 25/12).</p>
                 </div>
               `
-            }
+        }
           </div>
 
           <div class="receipt-footer">
@@ -389,6 +419,7 @@
 
         form.addEventListener('submit', async (e) => {
           e.preventDefault();
+          if (this._isSubmitting) return;
           this._clearErrors();
 
           const formData = new FormData(form);
@@ -401,23 +432,31 @@
           };
           const paymentMethod = formData.get('paymentMethod') || 'bank';
 
-          const result = await this.orderService.submitOrder(rawBuyer, paymentMethod);
-          if (!result.success) {
-            this._showErrors(result.errors);
-            this.eventBus.emit('toast:show', {
-              message: 'Vui lòng kiểm tra lại thông tin đơn hàng trước khi gửi nhé!',
-              type: 'warning'
-            });
-            return;
-          }
+          this._setSubmittingState(true);
+          try {
+            const result = await this.orderService.submitOrder(rawBuyer, paymentMethod);
+            if (!result.success) {
+              this._showErrors(result.errors);
+              this.eventBus.emit('toast:show', {
+                message: 'Vui lòng kiểm tra lại thông tin đơn hàng trước khi gửi nhé!',
+                type: 'warning'
+              });
+              return;
+            }
 
-          form.reset();
-          this._openConfirmationModal(result.order);
-          this.eventBus.emit('toast:show', {
-            message: `Đã tạo đơn ${result.order.orderCode} thành công!`,
-            type: 'success',
-            duration: 3500
-          });
+            form.reset();
+            this._openConfirmationModal(result.order, result.syncStatus);
+            this.eventBus.emit('toast:show', {
+              message:
+                result.syncStatus === 'failed'
+                  ? `Đã tạo mã đơn ${result.order.orderCode} (hãy sao chép gửi BTC nhé!)`
+                  : `Đã gửi đơn ${result.order.orderCode} thành công!`,
+              type: result.syncStatus === 'failed' ? 'warning' : 'success',
+              duration: 3800
+            });
+          } finally {
+            this._setSubmittingState(false);
+          }
         });
       }
 

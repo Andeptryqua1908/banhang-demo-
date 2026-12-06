@@ -18,7 +18,7 @@
           ${this.organizers
             .map((member, idx) => {
               const portraitHtml = member.avatarUrl
-                ? `<img src="${ns.Utils.escapeHtml(member.avatarUrl)}" alt="${ns.Utils.escapeHtml(member.name)}" class="organizer-card__photo" loading="lazy" />`
+                ? `<img src="${ns.Utils.escapeHtml(member.avatarUrl)}" alt="${ns.Utils.escapeHtml(member.name)}" class="organizer-card__photo" style="${ns.Utils.escapeHtml(member.getAvatarStyle())}" loading="lazy" />`
                 : `
                   <div class="organizer-portrait-placeholder">
                     <span class="organizer-portrait-placeholder__initials">${ns.Utils.escapeHtml(member.getInitials())}</span>

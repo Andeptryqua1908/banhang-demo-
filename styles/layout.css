@@ -217,6 +217,15 @@
   text-shadow: 0 10px 30px rgba(32, 0, 0, 0.5);
 }
 
+.hero-title-fixed2 {
+  font-size: clamp(2.85rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: 0.01em;
+  margin-bottom: 1.1rem;
+  text-shadow: 0 10px 30px rgba(32, 0, 0, 0.5);
+}
+
 .hero-title__accent {
   display: block;
   font-style: italic;

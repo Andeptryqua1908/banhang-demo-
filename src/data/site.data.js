@@ -16,7 +16,7 @@
     introParagraph:
       '“Gian hàng gây quỹ” là hoạt động để các bạn học sinh góp phần chung tay gây quỹ bằng hình thức mua các vật phẩm. Thông qua đó, BTC mong muốn lan tỏa yêu thương, sẻ chia trong cộng đồng và mang đến một mùa đông ấm áp hơn cho những hoàn cảnh còn khó khăn. Từ ấy, tạo sự ổn định lâu dài, thu hút quan tâm của học sinh trong trường với CLB.',
 
-    location: 'Tầng 1, sảnh A, THPT chuyên LQD',
+    location: 'Tầng 1, sảnh A, THPT chuyên Lê Quý Đôn',
 
     timeline: [
       new TimelineEvent({
@@ -34,7 +34,7 @@
         dateLabel: '22 / 12',
         title: 'Khai trương gian hàng Offline',
         description:
-          'Ghé trực tiếp Tầng 1, sảnh A, THPT chuyên LQD để mua vật phẩm, quyên góp quỹ và tham gia “Vòng quay may mắn”.',
+          'Ghé trực tiếp Tầng 1, sảnh A, THPT chuyên Lê Quý Đôn để mua vật phẩm, quyên góp quỹ và tham gia “Vòng quay may mắn”.',
         badge: 'Giai đoạn 02',
         isoDate: '2026-12-22',
         highlight: false
@@ -116,7 +116,7 @@
      * Endpoint gửi đơn hàng về backend / Google Apps Script (để trống khi chạy tĩnh).
      * Sau này chỉ cần dán URL Web App của Google Sheets vào đây để tự động lưu đơn online.
      */
-    orderWebhookUrl: ''
+    orderWebhookUrl: 'https://script.google.com/macros/s/AKfycbxIYDMWfS7z6k_ALCcaJdb0RfJY82z-HKvsG64R-Qmlo10fDLuJVcq1tE3WR3QcZhcr/exec'
   };
 })(window.ThePlape);
 

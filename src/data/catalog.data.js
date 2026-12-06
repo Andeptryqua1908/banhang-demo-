@@ -17,8 +17,8 @@
       price: 15000,
       category: 'single',
       shortDesc:
-        'Móc khóa mica trong suốt in họa tiết Noel độc quyền từ ThePlape — nhỏ xinh, bền đẹp, treo balo hay chìa khóa đều tỏa sáng.',
-      imageUrl: '', // VD sau này: 'assets/products/moc-khoa-mica.png'
+        'Những chiếc móc khóa được chúng mình thiết kể tỉ mỉ sẽ cùng bạn rong ruổi khắp mọi nẻo đường của cuộc đời.',
+      imageUrl: 'assets/products/moc-khoa-mica.png', // VD sau này: 'assets/products/moc-khoa-mica.png'
       iconType: 'mica',
       tag: 'Độc quyền CLB',
       featured: true
@@ -29,8 +29,8 @@
       price: 5000,
       category: 'single',
       shortDesc:
-        'Charm treo mini lung linh mang sắc màu lễ hội, giá cực yêu thương để bạn sưu tầm hoặc tặng hội bạn thân.',
-      imageUrl: '', // VD sau này: 'assets/products/moc-khoa-charm.png'
+        'Mỗi chiếc charm dù bé nhỏ nhưng không kém phần xinh xắn sẽ cùng bạn nhen nhóm lên tình thương rực rỡ giữa cái tĩnh mịch mùa đông.',
+      imageUrl: 'assets/products/moc-khoa-charm.png', // VD sau này: 'assets/products/moc-khoa-charm.png'
       iconType: 'charm',
       tag: 'Xinh xắn'
     }),
@@ -40,8 +40,8 @@
       price: 15000,
       category: 'single',
       shortDesc:
-        'Từng hạt vòng được thành viên ThePlape tỉ mỉ xâu chuỗi bằng cả tấm lòng, lưu giữ sợi dây kết nối mùa đông ấm áp.',
-      imageUrl: '', // VD sau này: 'assets/products/vong-tay-handmade.png'
+        'Từng chiếc vòng là minh chứng cho sự công phu và cũng như sợi dây kết nối đầy ấm áp của mỗi người.',
+      imageUrl: 'assets/products/vong-tay-handmade.png', // VD sau này: 'assets/products/vong-tay-handmade.png'
       iconType: 'bracelet',
       tag: 'Thủ công tỉ mỉ',
       featured: true
@@ -52,8 +52,8 @@
       price: 20000,
       category: 'single',
       shortDesc:
-        'Hương thơm dịu êm cho những tối cuối năm se lạnh — thắp lên một ngọn nến, gửi đi một phần hơi ấm cho cộng đồng.',
-      imageUrl: '', // VD sau này: 'assets/products/nen-thom.png'
+        'Hương thơm quyện vào đất trời luôn khiến những ngày se lạnh trở nên nhẹ nhàng và dịu êm hơn bao giờ hết.',
+      imageUrl: 'assets/products/nen-thom.png', // VD sau này: 'assets/products/nen-thom.png'
       iconType: 'candle',
       tag: 'Ấm áp mùa đông',
       featured: true
@@ -66,7 +66,7 @@
       price: 50000,
       originalValue: 50000,
       shortDesc:
-        'Bộ quà tặng trọn vẹn sắc hương Giáng sinh, lý tưởng để tự thưởng hoặc trao tặng người thương.',
+        'Một chút kết hợp đầy tinh tế như tìm về chút hơi ấm trong những ngày rét mướt.',
       items: ['1 Móc khóa mica', '1 Vòng tay handmade', '1 Nến thơm'],
       imageUrl: '', // VD sau này: 'assets/products/combo-1.png'
       iconType: 'combo1',
@@ -79,7 +79,7 @@
       price: 50000,
       originalValue: 50000,
       shortDesc:
-        'Trọn bộ 3 charm xinh xắn đi kèm vòng tay handmade và nến thơm dịu dàng — chia sẻ niềm vui cùng nhóm bạn.',
+        'Giao hòa cùng những điều nhỏ bé chính là lúc để cảm xúc nhè nhẹ thắm tình người dìu dặt lan tỏa.',
       items: ['3 Móc khóa charm', '1 Vòng tay handmade', '1 Nến thơm'],
       imageUrl: '', // VD sau này: 'assets/products/combo-2.png'
       iconType: 'combo2',
@@ -91,7 +91,7 @@
       price: 100000,
       originalValue: 100000,
       shortDesc:
-        'Phiên bản đầy đủ nhất của mùa gây quỹ — gấp đôi hơi ấm, gấp đôi yêu thương gửi tới những mảnh đời cần sẻ chia.',
+        'Sự cộng hưởng trọn vẹn mà sâu lắng này chính là cách chúng mình gieo mầm thiện lương trong tim mỗi người.',
       items: [
         '1 Móc khóa mica',
         '3 Móc khóa charm',

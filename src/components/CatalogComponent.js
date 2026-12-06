@@ -21,7 +21,54 @@
         { key: 'combo', label: `Combo gây quỹ (${this.catalogService.getCountByCategory('combo')})` }
       ];
 
-      const products = this.catalogService.getByCategory(this.activeFilter);
+      const singleProducts = this.catalogService.getByCategory('single');
+      const comboProducts = this.catalogService.getByCategory('combo');
+      const singleIndexMap = new Map(singleProducts.map((item, idx) => [item.id, idx + 1]));
+
+      const comboNoteHtml = `
+        <div class="combo-note-banner" role="note">
+          <div class="combo-note-banner__icon" aria-hidden="true">✦</div>
+          <div class="combo-note-banner__content">
+            <strong>Lưu ý khi mua Combo:</strong>
+            <p>
+              Khi mua combo, các bạn hãy note lại số trong mỗi sản phẩm bạn thích vào mục <em>Ghi chú</em> khi đặt hàng.
+              Ví dụ: <code>Móc khóa mica: S1; Móc khóa charm: S3; Vòng tay handmade: S1</code>
+            </p>
+          </div>
+        </div>
+      `;
+
+      let catalogBodyHtml = '';
+      if (this.activeFilter === 'all') {
+        catalogBodyHtml = `
+          <div class="catalog-grid">
+            ${singleProducts
+              .map((product) => this._renderProductCard(product, singleIndexMap.get(product.id) || null))
+              .join('')}
+          </div>
+          <div class="catalog-combo-block">
+            ${comboNoteHtml}
+            <div class="catalog-grid">
+              ${comboProducts.map((product) => this._renderProductCard(product, null)).join('')}
+            </div>
+          </div>
+        `;
+      } else if (this.activeFilter === 'combo') {
+        catalogBodyHtml = `
+          ${comboNoteHtml}
+          <div class="catalog-grid">
+            ${comboProducts.map((product) => this._renderProductCard(product, null)).join('')}
+          </div>
+        `;
+      } else {
+        catalogBodyHtml = `
+          <div class="catalog-grid">
+            ${singleProducts
+              .map((product) => this._renderProductCard(product, singleIndexMap.get(product.id) || null))
+              .join('')}
+          </div>
+        `;
+      }
 
       this.container.innerHTML = `
         <div class="catalog-toolbar" role="tablist" aria-label="Phân loại vật phẩm">
@@ -42,13 +89,11 @@
             .join('')}
         </div>
 
-        <div class="catalog-grid">
-          ${products.map((product) => this._renderProductCard(product)).join('')}
-        </div>
+        ${catalogBodyHtml}
       `;
     }
 
-    _renderProductCard(product) {
+    _renderProductCard(product, singleOrderNumber = null) {
       const qty = this.cartService.getItemQuantity(product.id);
       const includedItems = product.getIncludedItems();
       const isCombo = product.isCombo();
@@ -88,11 +133,19 @@
             </button>
           `;
 
+      const orderBadgeHtml =
+        !isCombo && singleOrderNumber !== null
+          ? `<span class="product-card__order-badge" aria-label="Vật phẩm lẻ số ${singleOrderNumber}">${singleOrderNumber}</span>`
+          : '';
+
       return `
         <article class="product-card ${isCombo ? 'product-card--combo' : ''} ${qty > 0 ? 'is-selected' : ''}" data-product-id="${product.id}">
           <div class="product-card__media">
             ${mediaHtml}
-            <span class="product-card__category">${ns.Utils.escapeHtml(product.getCategoryLabel())}</span>
+            <div class="product-card__category-group">
+              ${orderBadgeHtml}
+              <span class="product-card__category">${ns.Utils.escapeHtml(product.getCategoryLabel())}</span>
+            </div>
             ${product.tag ? `<span class="product-card__tag">${ns.Utils.escapeHtml(product.tag)}</span>` : ''}
           </div>
           <div class="product-card__body">
