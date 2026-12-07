@@ -20,7 +20,7 @@
         'Những chiếc móc khóa được chúng mình thiết kể tỉ mỉ sẽ cùng bạn rong ruổi khắp mọi nẻo đường của cuộc đời.',
       imageUrl: 'assets/products/moc-khoa-mica.png', // VD sau này: 'assets/products/moc-khoa-mica.png'
       iconType: 'mica',
-      tag: 'Độc quyền CLB',
+      // tag: 'Độc quyền CLB',
       featured: true
     }),
     new Product({
@@ -32,7 +32,7 @@
         'Mỗi chiếc charm dù bé nhỏ nhưng không kém phần xinh xắn sẽ cùng bạn nhen nhóm lên tình thương rực rỡ giữa cái tĩnh mịch mùa đông.',
       imageUrl: 'assets/products/moc-khoa-charm.png', // VD sau này: 'assets/products/moc-khoa-charm.png'
       iconType: 'charm',
-      tag: 'Xinh xắn'
+      // tag: 'Xinh xắn'
     }),
     new Product({
       id: 'handmade-bracelet',
@@ -43,7 +43,7 @@
         'Từng chiếc vòng là minh chứng cho sự công phu và cũng như sợi dây kết nối đầy ấm áp của mỗi người.',
       imageUrl: 'assets/products/vong-tay-handmade.png', // VD sau này: 'assets/products/vong-tay-handmade.png'
       iconType: 'bracelet',
-      tag: 'Thủ công tỉ mỉ',
+      // tag: 'Thủ công tỉ mỉ',
       featured: true
     }),
     new Product({
@@ -55,7 +55,7 @@
         'Hương thơm quyện vào đất trời luôn khiến những ngày se lạnh trở nên nhẹ nhàng và dịu êm hơn bao giờ hết.',
       imageUrl: 'assets/products/nen-thom.png', // VD sau này: 'assets/products/nen-thom.png'
       iconType: 'candle',
-      tag: 'Ấm áp mùa đông',
+      // tag: 'Ấm áp mùa đông',
       featured: true
     }),
 
