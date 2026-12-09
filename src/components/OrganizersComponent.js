@@ -27,7 +27,7 @@
                 `;
 
               return `
-                <article class="organizer-card">
+                <article class="organizer-card" data-member-id="${ns.Utils.escapeHtml(member.id)}">
                   <div class="organizer-card__frame">
                     ${portraitHtml}
                     <span class="organizer-card__order">${String(idx + 1).padStart(2, '0')}</span>
