@@ -10,9 +10,9 @@
   ns.Data.MinigameRewards = [
     new MinigameReward({
       id: 'reward-candle',
-      label: 'Nến thơm Giáng sinh ThePlape',
+      label: 'Quà 1',
       shortLabel: 'Quà 1',
-      description: 'Quá đỉnh! Một chiếc nến thơm ấm áp mang trọn hương vị mùa đông yêu thương.',
+      description: 'Quá đỉnh! Hãy mang mã nhận quà đến gian hàng để nhận phần quà số 1 từ ThePlape nhé.',
       weight: 8,
       color: '#5c0100',
       textColor: '#f8df9d',
@@ -21,9 +21,9 @@
     }),
     new MinigameReward({
       id: 'reward-sticker-pack',
-      label: 'Móa khóa mica Noel ThePlape',
+      label: 'Quà 2',
       shortLabel: 'Quà 2',
-      description: 'Nhận ngay móc khóa mica siêu dễ thương độc quyền của CLB!',
+      description: 'Tuyệt vời! Hãy mang mã nhận quà đến gian hàng để nhận phần quà số 2 từ ThePlape nhé.',
       weight: 22,
       color: '#a81c18',
       textColor: '#ffffff',
@@ -32,9 +32,9 @@
     }),
     new MinigameReward({
       id: 'reward-charm',
-      label: '01 Móc khóa Charm bí ẩn',
+      label: 'Quà 3',
       shortLabel: 'Quà 3',
-      description: 'Một chiếc móc khóa charm xinh xắn như lời cảm ơn từ Gian hàng gây quỹ.',
+      description: 'Thật may mắn! Hãy mang mã nhận quà đến gian hàng để nhận phần quà số 3 từ ThePlape nhé.',
       weight: 16,
       color: '#770201',
       textColor: '#ffffff',
@@ -76,9 +76,9 @@
     }),
     new MinigameReward({
       id: 'reward-bracelet',
-      label: '01 Vòng tay Handmade yêu thương',
+      label: 'Quà 4',
       shortLabel: 'Quà 4',
-      description: 'Tuyệt vời! Bạn đã quay trúng chiếc vòng tay handmade được đan riêng cho mùa gây quỹ.',
+      description: 'Xuất sắc! Hãy mang mã nhận quà đến gian hàng để nhận phần quà số 4 từ ThePlape nhé.',
       weight: 10,
       color: '#4e0100',
       textColor: '#f8df9d',

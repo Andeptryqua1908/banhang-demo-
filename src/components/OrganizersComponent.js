@@ -1,6 +1,6 @@
 /**
  * OrganizersComponent.js
- * Hiển thị 3 thành viên Ban Tổ Chức kèm khung ảnh chân dung sang trọng
+ * Hiển thị các thành viên Ban Tổ Chức kèm khung ảnh chân dung sang trọng
  * (tự động hiển thị ảnh thật khi điền avatarUrl tại src/data/organizers.data.js).
  */
 (function (ns) {
@@ -30,7 +30,7 @@
                 <article class="organizer-card">
                   <div class="organizer-card__frame">
                     ${portraitHtml}
-                    <span class="organizer-card__order">0${idx + 1}</span>
+                    <span class="organizer-card__order">${String(idx + 1).padStart(2, '0')}</span>
                     ${
                       member.stickerAccent
                         ? `<img src="${ns.Utils.escapeHtml(member.stickerAccent)}" alt="" class="organizer-card__sticker" loading="lazy" aria-hidden="true" />`

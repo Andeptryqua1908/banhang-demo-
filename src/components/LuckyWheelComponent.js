@@ -339,7 +339,7 @@
 
       this.eventBus.emit('toast:show', {
         message: outcome.claimCode
-          ? `Chúc mừng! Bạn trúng ${reward.label} (Mã nhận quà: ${outcome.claimCode})`
+          ? `Chúc mừng bạn đã trúng ${reward.label}! (Mã nhận quà: ${outcome.claimCode})`
           : `Chúc mừng! Bạn nhận được: ${reward.label}`,
         type: 'success',
         duration: 4200
@@ -360,12 +360,17 @@
         `
         : '';
 
+      const existingTitle =
+        existing.claimCode && !/^chúc mừng/i.test(String(existing.rewardLabel || '').trim())
+          ? `Chúc mừng bạn đã trúng ${existing.rewardLabel}!`
+          : existing.rewardLabel;
+
       box.innerHTML = `
         <div class="wheel-result-card__win">
           <img src="${this.siteConfig.stickers.gingerbreadHappy}" alt="Sticker ThePlape" class="wheel-result__sticker" />
           <div>
             <span class="reward-tier">✦ Kết quả đã ghi nhận trước đó ✦</span>
-            <h4>${ns.Utils.escapeHtml(existing.rewardLabel)}</h4>
+            <h4>${ns.Utils.escapeHtml(existingTitle)}</h4>
             <p>Mã đơn này đã quay lúc ${ns.Utils.escapeHtml(existing.spunAt || '')}.</p>
             ${codeBlock}
           </div>
@@ -412,12 +417,16 @@
           ? '<span class="wheel-sync-tag wheel-sync-tag--warn">⚠ Hãy chụp màn hình mã nhận quà gửi Fanpage BTC nhé!</span>'
           : '';
 
+      const rewardHeading = reward.isPhysicalPrize
+        ? `Chúc mừng bạn đã trúng ${reward.label}!`
+        : reward.label;
+
       box.innerHTML = `
         <div class="wheel-result-card__win">
           <img src="${ns.Utils.escapeHtml(reward.stickerUrl)}" alt="Sticker ThePlape" class="wheel-result__sticker is-pop" />
           <div>
             ${tierBadge}
-            <h4>${ns.Utils.escapeHtml(reward.label)}</h4>
+            <h4>${ns.Utils.escapeHtml(rewardHeading)}</h4>
             <p>${ns.Utils.escapeHtml(reward.description)}</p>
             ${claimHtml}
             ${syncHtml}

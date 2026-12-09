@@ -68,7 +68,7 @@
       shortDesc:
         'Một chút kết hợp đầy tinh tế như tìm về chút hơi ấm trong những ngày rét mướt.',
       items: ['1 Móc khóa mica', '1 Vòng tay handmade', '1 Nến thơm'],
-      imageUrl: '', // VD sau này: 'assets/products/combo-1.png'
+      imageUrl: 'assets/products/combo-1.png',
       iconType: 'combo1',
       tag: 'Được chọn nhiều',
       featured: true
@@ -81,7 +81,7 @@
       shortDesc:
         'Giao hòa cùng những điều nhỏ bé chính là lúc để cảm xúc nhè nhẹ thắm tình người dìu dặt lan tỏa.',
       items: ['3 Móc khóa charm', '1 Vòng tay handmade', '1 Nến thơm'],
-      imageUrl: '', // VD sau này: 'assets/products/combo-2.png'
+      imageUrl: 'assets/products/combo-2.png',
       iconType: 'combo2',
       tag: 'Quà tặng bạn thân'
     }),
@@ -98,7 +98,7 @@
         '2 Vòng tay handmade',
         '2 Nến thơm'
       ],
-      imageUrl: '', // VD sau này: 'assets/products/combo-3.png'
+      imageUrl: 'assets/products/combo-3.png',
       iconType: 'combo3',
       tag: 'Gói đặc biệt',
       featured: true

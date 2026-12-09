@@ -240,15 +240,11 @@
 
 .product-card__media {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   background:
     radial-gradient(circle at 50% 42%, rgba(201, 48, 41, 0.42), rgba(52, 1, 0, 0.92));
   border-bottom: 1px solid rgba(248, 223, 157, 0.16);
   overflow: hidden;
-}
-
-.product-card:not(.product-card--combo) .product-card__media {
-  aspect-ratio: 16 / 9;
 }
 
 .product-card__img {
@@ -1875,9 +1871,12 @@
   .timeline-grid,
   .order-layout,
   .payment-grid,
-  .wheel-grid,
-  .organizers-grid {
+  .wheel-grid {
     grid-template-columns: 1fr;
+  }
+
+  .organizers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .location-banner {
@@ -1890,7 +1889,8 @@
   .form-grid,
   .payment-choice-grid,
   .receipt-info-grid,
-  .receipt-payment-box {
+  .receipt-payment-box,
+  .organizers-grid {
     grid-template-columns: 1fr;
   }
 

@@ -16,6 +16,36 @@
 
   ns.Data.Organizers = [
     new OrganizerMember({
+      id: 'btc-bao',
+      name: 'Nguyễn Đại Bảo',
+      role: 'Ban Tổ Chức · ThePlape Event Club',
+      quote: '“Chung tay từ những điều giản dị để mang đến một mùa đông thật ấm áp.”',
+      avatarUrl: 'assets/organizers/dai-bao.png',
+      avatarFit: 'cover',
+      avatarPosition: '45% 25%',
+      avatarScale: 1,
+      avatarOffsetX: '0px',
+      avatarOffsetY: '0px',
+      phone: '0983213491',
+      facebookUrl: 'https://www.facebook.com/share/19YsavrBoX/?mibextid=wwXIfr',
+      stickerAccent: 'assets/stickers/1.png'
+    }),
+    new OrganizerMember({
+      id: 'btc-my',
+      name: 'Nguyễn Khởi My',
+      role: 'Ban Tổ Chức · ThePlape Event Club',
+      quote: '“Mỗi món quà được gửi trao là thêm một niềm vui nhỏ lan tỏa đến cộng đồng.”',
+      avatarUrl: 'assets/organizers/khoi-my.png',
+      avatarFit: 'cover',
+      avatarPosition: '42% 48%',
+      avatarScale: 1,
+      avatarOffsetX: '0px',
+      avatarOffsetY: '0px',
+      phone: '0974357489',
+      facebookUrl: 'https://www.facebook.com/share/1DzzPixnjW/?mibextid=wwXIfr',
+      stickerAccent: 'assets/stickers/3.png'
+    }),
+    new OrganizerMember({
       id: 'btc-ngan',
       name: 'Trần Phương Khánh Ngân',
       role: 'Chủ nhiệm CLB · Trưởng Ban Tổ Chức',
@@ -59,6 +89,21 @@
       phone: '0775665552',
       facebookUrl: 'https://www.facebook.com/Thinzthyz2017',
       stickerAccent: 'assets/stickers/4.png'
+    }),
+    new OrganizerMember({
+      id: 'btc-minh',
+      name: 'Bùi Ngô Thảo Minh',
+      role: 'Ban Tổ Chức · ThePlape Event Club',
+      quote: '“Cùng ThePlape giữ lửa yêu thương và sẻ chia trọn vẹn trong mùa Giáng sinh này.”',
+      avatarUrl: 'assets/organizers/thao-minh.png',
+      avatarFit: 'cover',
+      avatarPosition: '50% 22%',
+      avatarScale: 1,
+      avatarOffsetX: '0px',
+      avatarOffsetY: '0px',
+      phone: '0796693568',
+      facebookUrl: 'https://www.facebook.com/to.minh.743561?locale=vi_VN',
+      stickerAccent: 'assets/stickers/1.png'
     })
   ];
 })(window.ThePlape);
