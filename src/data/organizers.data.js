@@ -16,21 +16,6 @@
 
   ns.Data.Organizers = [
     new OrganizerMember({
-      id: 'btc-tuyen',
-      name: 'Trần Kim Tuyền',
-      role: 'Đồng chủ nhiệm CLB · Điều phối chương trình',
-      quote: '“Khi yêu thương được nhân lên từ những điều nhỏ bé, mùa đông sẽ chẳng còn lạnh.”',
-      avatarUrl: 'assets/organizers/kim-tuyen.jpg',
-      avatarFit: 'cover',
-      avatarPosition: '50% 20%', // VD người đứng lệch phải -> tăng X lên '70% 20%'
-      avatarScale: 1,
-      avatarOffsetX: '0px',
-      avatarOffsetY: '0px',
-      phone: '0327686669',
-      facebookUrl: 'https://www.facebook.com/tuyen4869',
-      stickerAccent: 'assets/stickers/2.png'
-    }),
-    new OrganizerMember({
       id: 'btc-ngan',
       name: 'Trần Phương Khánh Ngân',
       role: 'Chủ nhiệm CLB · Trưởng Ban Tổ Chức',
@@ -44,6 +29,21 @@
       phone: '0819475369',
       facebookUrl: 'https://www.facebook.com/prenn24',
       stickerAccent: 'assets/stickers/5.png'
+    }),
+    new OrganizerMember({
+      id: 'btc-tuyen',
+      name: 'Trần Kim Tuyền',
+      role: 'Đồng chủ nhiệm CLB · Điều phối chương trình',
+      quote: '“Khi yêu thương được nhân lên từ những điều nhỏ bé, mùa đông sẽ chẳng còn lạnh.”',
+      avatarUrl: 'assets/organizers/kim-tuyen.jpg',
+      avatarFit: 'cover',
+      avatarPosition: '50% 20%', // VD người đứng lệch phải -> tăng X lên '70% 20%'
+      avatarScale: 1,
+      avatarOffsetX: '0px',
+      avatarOffsetY: '0px',
+      phone: '0327686669',
+      facebookUrl: 'https://www.facebook.com/tuyen4869',
+      stickerAccent: 'assets/stickers/2.png'
     }),
     new OrganizerMember({
       id: 'btc-thuy',
