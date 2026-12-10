@@ -647,9 +647,49 @@
     display: none;
   }
 
+  .brand-logo {
+    height: clamp(26px, 8vw, 34px);
+  }
+
+  .header-inner {
+    gap: 0.65rem;
+  }
+
+  .header-actions {
+    gap: 0.42rem;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
   .header-cta {
-    padding: 0.48rem 0.95rem;
-    font-size: 0.84rem;
+    padding: 0.46rem 0.88rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+  }
+
+  .hero-card {
+    padding: 1.55rem 1.2rem 1.45rem;
+  }
+
+  .hero-card__club-logo {
+    height: clamp(36px, 10vw, 48px);
+  }
+
+  .hero-card__mascot {
+    width: clamp(148px, 48vw, 210px);
+    height: auto;
+  }
+
+  .wish-card img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .footer-brand__logo {
+    height: 38px;
   }
 
   .hero-stats {
@@ -659,6 +699,23 @@
 
   .floating-cart-btn {
     display: inline-flex;
+  }
+}
+
+@media (max-width: 400px) {
+  .header-actions {
+    gap: 0.32rem;
+  }
+
+  .icon-btn {
+    width: 33px;
+    height: 33px;
+    font-size: 0.92rem;
+  }
+
+  .header-cta {
+    padding: 0.42rem 0.72rem;
+    font-size: 0.75rem;
   }
 }
 

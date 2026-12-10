@@ -307,6 +307,19 @@ code {
   transform: translateY(0);
 }
 
+@media (max-width: 1024px) {
+  body {
+    /* Tránh lỗi phóng vỡ nền của background-attachment: fixed trên iOS Safari */
+    background-attachment: scroll;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: min(100% - 1.4rem, var(--container-max));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
