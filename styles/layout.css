@@ -131,6 +131,31 @@
   color: var(--gold-light);
 }
 
+.icon-btn--music .music-note-icon {
+  display: inline-block;
+  font-size: 1.12rem;
+  line-height: 1;
+}
+
+.icon-btn--music.is-playing {
+  box-shadow: 0 0 14px rgba(248, 223, 157, 0.38);
+  border-color: var(--gold-light);
+}
+
+.icon-btn--music.is-playing .music-note-icon {
+  animation: musicPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.18) rotate(-10deg);
+  }
+}
+
 .cart-badge {
   position: absolute;
   top: -5px;

@@ -113,6 +113,20 @@
     },
 
     /**
+     * Cấu hình nhạc nền Giáng sinh (bỏ file .mp3 vào thư mục assets/audio/)
+     */
+    music: {
+      tracks: [
+        {
+          title: 'Nhạc Giáng Sinh ThePlape',
+          url: 'assets/audio/noel-bg.mp3'
+        }
+      ],
+      volume: 0.35, // Âm lượng dịu nhẹ (0.0 -> 1.0)
+      autoPlayOnFirstTouch: true // Tự bật êm dịu khi khách chạm/bấm lần đầu
+    },
+
+    /**
      * Endpoint gửi đơn hàng về backend / Google Apps Script (để trống khi chạy tĩnh).
      * Sau này chỉ cần dán URL Web App của Google Sheets vào đây để tự động lưu đơn online.
      */

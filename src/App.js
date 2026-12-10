@@ -23,8 +23,12 @@
         this.eventBus
       );
 
-      // 2. Khởi tạo hiệu ứng tuyết rơi Giáng sinh
+      // 2. Khởi tạo hiệu ứng tuyết rơi & nhạc nền Giáng sinh
       this.snowfallEffect = new ns.Effects.SnowfallEffect('#snowfall-canvas');
+      this.musicEffect = new ns.Effects.BackgroundMusicEffect(
+        this.siteConfig.music,
+        this.eventBus
+      );
 
       // 3. Danh sách UI Components
       this.components = [];
@@ -46,11 +50,13 @@
         orderService: this.orderService,
         minigameService: this.minigameService,
         snowfallEffect: this.snowfallEffect,
+        musicEffect: this.musicEffect,
         organizers: ns.Data.Organizers
       };
 
       const componentSpecs = [
         { Ctor: ns.Components.ToastComponent, selector: '#toast-root' },
+        { Ctor: ns.Components.WelcomeModalComponent, selector: '#welcome-modal-root' },
         { Ctor: ns.Components.NavbarComponent, selector: '#site-header' },
         // { Ctor: ns.Components.TimelineComponent, selector: '#timeline-root' }, // Tạm ẩn phần Hành Trình Yêu Thương - bỏ comment để bật lại
         { Ctor: ns.Components.CatalogComponent, selector: '#catalog-root' },

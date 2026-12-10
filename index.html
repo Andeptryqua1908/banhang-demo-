@@ -52,6 +52,11 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="icon-btn icon-btn--music" data-action="toggle-music" title="Bật nhạc nền Giáng sinh"
+          aria-label="Bật hoặc tắt nhạc nền Giáng sinh" aria-pressed="false">
+          <span class="music-note-icon" aria-hidden="true">♪</span>
+        </button>
+
         <button type="button" class="icon-btn" data-action="toggle-snow" title="Bật/tắt tuyết rơi"
           aria-label="Bật hoặc tắt hiệu ứng tuyết rơi">
           ❄
@@ -359,7 +364,8 @@
     <span class="cart-badge" data-cart-badge>0</span>
   </button>
 
-  <!-- Các Root cho Drawer, Modal Xác nhận đơn & Toast -->
+  <!-- Các Root cho Drawer, Modal Xác nhận đơn, Thiệp chào mừng & Toast -->
+  <div id="welcome-modal-root" class="welcome-modal"></div>
   <div id="cart-drawer-root" class="cart-drawer"></div>
   <div id="order-modal-root" class="modal-root"></div>
   <div id="toast-root" class="toast-root"></div>
@@ -390,11 +396,13 @@
   <script defer src="src/services/OrderService.js"></script>
   <script defer src="src/services/MinigameService.js"></script>
 
-  <!-- 5. Tầng Effects (Hiệu ứng tuyết rơi Noel) -->
+  <!-- 5. Tầng Effects (Hiệu ứng tuyết rơi & nhạc nền Noel) -->
   <script defer src="src/effects/SnowfallEffect.js"></script>
+  <script defer src="src/effects/BackGroundMusicEffect.js"></script>
 
   <!-- 6. Tầng Components (Giao diện kế thừa BaseComponent) -->
   <script defer src="src/components/ToastComponent.js"></script>
+  <script defer src="src/components/WelcomeModalComponent.js"></script>
   <script defer src="src/components/NavbarComponent.js"></script>
   <script defer src="src/components/TimelineComponent.js"></script>
   <script defer src="src/components/CatalogComponent.js"></script>
