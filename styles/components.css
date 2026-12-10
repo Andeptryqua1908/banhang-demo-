@@ -1311,23 +1311,6 @@
   gap: 1.6rem;
 }
 
-/* Trên giao diện máy tính: đặt Trần Kim Tuyền ngay phía trên Trần Phương Khánh Ngân ở cột giữa */
-@media (min-width: 981px) {
-  .organizers-grid {
-    grid-auto-flow: dense;
-  }
-
-  .organizer-card[data-member-id='btc-tuyen'] {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .organizer-card[data-member-id='btc-ngan'] {
-    grid-column: 2;
-    grid-row: 2;
-  }
-}
-
 .organizer-card {
   border-radius: var(--radius-lg);
   overflow: hidden;
