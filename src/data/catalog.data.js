@@ -58,6 +58,18 @@
       // tag: 'Ấm áp mùa đông',
       featured: true
     }),
+    new Product({
+      id: 'cream-puff',
+      name: 'Bánh su kem',
+      price: 15000,
+      category: 'single',
+      shortDesc:
+        'Mỗi chiếc bánh đang gói ghém sự ngọt ngào, dịu dàng và ấm áp giữa cái lạnh mùa đông.',
+      imageUrl: 'assets/products/banh-su-kem.png',
+      iconType: 'gift',
+      // tag: 'Ngọt ngào',
+      featured: true
+    }),
 
     // ================= COMBO GÂY QUỸ =================
     new ComboProduct({
