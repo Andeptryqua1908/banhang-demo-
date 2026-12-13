@@ -17,7 +17,7 @@ const CONFIG = {
   SPIN_SHEET_NAME: 'TrungThuong_ThePlape',
 
   // Danh sách email BTC nhận thông báo ngay lập tức (ngăn cách bằng dấu phẩy)
-  BTC_NOTIFY_EMAILS: 'DonHang_ThePlape, trankimtuyen4869@gmail.com, congchuanguonha@gmail.com ',
+  BTC_NOTIFY_EMAILS: 'theplape@gmail.com, trankimtuyen4869@gmail.com, congchuanguonha@gmail.com',
 
   // Bật true nếu muốn tự động gửi email xác nhận cho chính bạn học sinh vừa đặt hàng
   SEND_BUYER_CONFIRMATION: true,
@@ -375,8 +375,18 @@ function getSpinStatsForOrder_(orderCode) {
 // ============================================================================
 // HÀM GỬI EMAIL THÔNG BÁO
 // ============================================================================
+function getValidEmailList_(rawEmails) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  return String(rawEmails || '')
+    .split(',')
+    .map((e) => e.trim())
+    .filter((e) => emailRegex.test(e))
+    .join(', ');
+}
+
 function sendBtcNotificationEmail_(data, submittedAt, itemsText) {
-  if (!CONFIG.BTC_NOTIFY_EMAILS) return;
+  const recipients = getValidEmailList_(CONFIG.BTC_NOTIFY_EMAILS);
+  if (!recipients) return;
   const buyer = data.buyer || {};
   const totalFormatted = data.totalAmountFormatted || formatVND_(data.totalAmount);
 
@@ -404,14 +414,21 @@ function sendBtcNotificationEmail_(data, submittedAt, itemsText) {
     </div>
   `;
 
-  MailApp.sendEmail({
-    to: CONFIG.BTC_NOTIFY_EMAILS,
-    subject,
-    htmlBody
-  });
+  try {
+    MailApp.sendEmail({
+      to: recipients,
+      subject,
+      htmlBody
+    });
+  } catch (err) {
+    Logger.log('Không gửi được email thông báo BTC: ' + err);
+  }
 }
 
 function sendBtcPrizeEmail_({ claimCode, submittedAt, orderCode, buyer, rewardLabel }) {
+  const recipients = getValidEmailList_(CONFIG.BTC_NOTIFY_EMAILS);
+  if (!recipients) return;
+
   const subject = `[THEPLAPE MINIGAME] ${buyer.fullName} trúng "${rewardLabel}" (${claimCode})`;
   const htmlBody = `
     <div style="font-family: Georgia, 'Times New Roman', serif; max-width: 600px; margin: 0 auto; border: 1px solid #d9a441; border-radius: 12px; overflow: hidden;">
@@ -432,7 +449,7 @@ function sendBtcPrizeEmail_({ claimCode, submittedAt, orderCode, buyer, rewardLa
 
   try {
     MailApp.sendEmail({
-      to: CONFIG.BTC_NOTIFY_EMAILS,
+      to: recipients,
       subject,
       htmlBody
     });
